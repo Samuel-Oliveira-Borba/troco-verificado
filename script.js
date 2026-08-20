@@ -9,15 +9,20 @@ button.addEventListener("click", () => {
     let valor_peca = Number(preco.value)
     let valor_quantidade = Number(quantidade.value)
     let valor_pagamento = Number(valor_pago.value)
-    let valor_calculado = valor_pagamento-valor_peca*valor_quantidade
 
-    if (valor_calculado < 0) {
-        let dinheiro = BRL.format(-valor_calculado)
-        p_resultado.textContent = `Ainda estão devidos ${dinheiro}`
-    } else if (valor_calculado == 0) {
-        p_resultado.textContent = `Não há troco.`
+    if (valor_peca < 0 || valor_pagamento < 0 || valor_quantidade < 0) {
+        p_resultado.textContent = `Impossivel ter valor negativo.`
     } else {
-        let dinheiro = BRL.format(valor_calculado)
-        p_resultado.textContent = `Troco: ${dinheiro}`
+        let valor_calculado = valor_pagamento-valor_peca*valor_quantidade
+
+        if (valor_calculado < 0) {
+            let dinheiro = BRL.format(-valor_calculado)
+            p_resultado.textContent = `Ainda estão devidos ${dinheiro}`
+        } else if (valor_calculado == 0) {
+            p_resultado.textContent = `Não há troco.`
+        } else {
+            let dinheiro = BRL.format(valor_calculado)
+            p_resultado.textContent = `Troco: ${dinheiro}`
+        }
     }
 })

@@ -3,6 +3,7 @@
     margin: 0;
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
+    color: white;
 }
 
 body {
@@ -23,15 +24,16 @@ main {
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    background-color: white;
-    padding: 0.3rem;
+    background-color: black;
+    padding: 0.8rem;
     border-radius: 1rem;
+    border: solid white .1rem;
 }
 
 section {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: .5rem;
     align-content: center;
     text-align: center;
 }
@@ -41,6 +43,10 @@ button {
     height: 3rem;
     font-size: 1.5rem;
     border-radius: 1rem;
+    font-weight: 600;
+    margin-top: .5rem;
+    background-color: black;
+    border: solid white .15rem;
 }
 
 p {
@@ -48,4 +54,30 @@ p {
     padding-top: 2rem;
     font-weight: 1000;
     font-size: 1.5rem;
+}
+
+div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    width: 15rem;
+}
+
+label {
+    font-weight: 600;
+    padding-left: .2rem;
+}
+
+input::-webkit-inner-spin-button {
+    display: none;
+}
+
+input {
+    width: 100%;
+    border-radius: .3rem;
+    border: solid white .1rem;
+    background-color: black;
+    padding-block: .1rem;
+    padding-inline: .2rem;
 }
